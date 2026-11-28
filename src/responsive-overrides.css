@@ -1,6 +1,9 @@
 /* Shared viewport safeguards for public, account, and admin screens. */
 html,body,#root{width:100%;max-width:100%;overflow-x:clip}
-body{min-width:0}
+html{min-height:100%;overflow-y:scroll;scrollbar-gutter:stable}
+body{min-width:0;min-height:100%;}
+#root{min-height:100vh}
+main{width:100%;min-width:0;min-height:65vh}
 #root,main,section,article,aside,header,footer,.container,.page,.admin-main,.admin-content{min-width:0}
 img,video,iframe,canvas,svg{max-width:100%}
 input,select,textarea{max-width:100%}

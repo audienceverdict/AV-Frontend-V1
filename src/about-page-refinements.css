@@ -1,0 +1,114 @@
+/* About page: give its sections the same scale and breathing room as the shared site shell. */
+.about-page{--about-content:min(var(--site-content-width),calc(100% - var(--site-gutter)*2));background:#090a0c}
+.about-hero{min-height:clamp(520px,42vw,680px);background-position:center 48%;border-bottom:1px solid #ffffff18}
+.about-hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#080a0df2 0%,#080a0dd9 35%,#080a0d5c 62%,transparent 100%),linear-gradient(0deg,#080a0dd9,transparent 46%)}
+.about-hero:after{z-index:0;background:radial-gradient(ellipse at 76% 45%,transparent 5%,#080a0d30 78%)}
+.about-hero-inner{width:var(--about-content);min-height:clamp(520px,42vw,680px);align-items:center}
+.about-hero-copy{width:min(620px,52%);padding:50px 0;position:relative;z-index:1}
+.about-hero-copy h1{margin:18px 0;font-size:clamp(44px,4.3vw,68px);line-height:1.02;letter-spacing:-.055em}
+.about-hero-copy p{max-width:560px;margin:12px 0;font-size:clamp(14px,1vw,17px);line-height:1.7;color:#d8d7d9}
+.about-hero-copy .about-lead{font-size:clamp(17px,1.25vw,21px);line-height:1.5}
+.about-eyebrow{font-size:12px;letter-spacing:.18em}
+.about-actions{gap:12px;margin-top:24px}
+.about-primary,.about-secondary{min-height:48px;padding:0 20px;border-radius:8px;font-size:13px}
+.about-screen-brand{left:73%;top:43%;transform:translate(-50%,-50%) scale(1.2);opacity:.92}
+.about-features{padding:28px max(var(--site-gutter),calc((100% - var(--site-content-width))/2)) 34px;border-bottom:1px solid #ffffff16}
+.about-feature-grid{gap:14px}
+.about-feature{min-height:116px;gap:15px;padding:18px;border-radius:12px;background:linear-gradient(145deg,#17191d,#101215)}
+.about-icon{width:52px;height:52px;border-radius:14px}
+.about-feature h2{margin-bottom:7px;font-size:15px}
+.about-feature p{font-size:13px;line-height:1.55}
+.about-creators{grid-template-columns:minmax(250px,.9fr) minmax(360px,1.25fr) minmax(300px,1fr);min-height:310px}
+.about-production-image{min-height:310px}
+.about-creator-copy{padding:34px clamp(24px,3vw,48px)}
+.about-creator-copy h2{font-size:clamp(30px,2.7vw,42px);line-height:1.08}
+.about-creator-copy p{max-width:500px;margin-bottom:20px;font-size:14px;line-height:1.7}
+.about-benefits{gap:16px;padding:24px 28px}
+.about-benefit{gap:13px}
+.about-benefit .about-icon{width:44px;height:44px;flex-basis:44px}
+.about-benefit h3{font-size:13px}
+.about-benefit p{font-size:11px;line-height:1.5}
+.about-process,.about-policies,.about-faq{width:var(--about-content);}
+.about-process{padding:48px 0 38px}
+.about-section-heading h2,.about-faq-intro h2{margin:8px 0 18px;font-size:clamp(30px,2.7vw,42px)}
+.about-process-grid{gap:18px}
+.about-step{min-height:190px;padding:18px 18px 18px 64px;border-radius:12px;background:linear-gradient(145deg,#17191d,#101215)}
+.about-step-number{top:16px;left:14px;width:38px;height:38px;font-size:15px}
+.about-step-icon{width:38px;height:38px;margin-bottom:10px}
+.about-step h3{margin:5px 0 8px;font-size:15px;line-height:1.35}
+.about-step p{font-size:12px;line-height:1.65}
+.about-step-arrow{right:-22px}
+.about-policies{padding:20px 0 48px}
+.about-policy-heading{align-items:center;gap:22px;margin-bottom:16px}
+.about-policy-heading .about-section-heading h2{margin-bottom:0}
+.about-policy-tabs{gap:8px}
+.about-policy-tabs button{min-height:40px;padding:0 15px;border-radius:8px;font-size:11px}
+.about-policy-panel{grid-template-columns:285px minmax(0,1fr);min-height:290px;border-radius:13px}
+.about-policy-menu{gap:5px;padding:15px}
+.about-policy-menu button{min-height:40px;padding:0 11px;border-radius:7px;font-size:12px}
+.about-policy-content{padding:28px 32px}
+.about-policy-content h3{margin-bottom:14px;font-size:22px}
+.about-policy-content ul{max-width:900px;padding-left:20px;font-size:13px;line-height:1.9}
+.about-policy-content li{padding-left:3px}
+.about-faq{grid-template-columns:minmax(230px,.55fr) minmax(0,1.45fr);gap:42px;padding:36px 0 54px}
+.about-faq-intro{padding-right:30px}
+.about-faq-intro h2{margin:9px 0 12px}
+.about-faq-intro p{max-width:340px;font-size:14px;line-height:1.7}
+.about-faq-link{margin-top:8px;padding:10px 15px;border-radius:8px;font-size:12px}
+.about-faq-list{gap:9px}
+.about-faq-list details{border-radius:9px;background:#131518}
+.about-faq-list summary{min-height:54px;padding:0 17px;font-size:14px}
+.about-faq-list details p{padding:0 17px 16px;font-size:13px;line-height:1.7}
+body:has(.about-page) footer{border-top:1px solid #252a2d;background:#090a0c}
+body:has(.about-page) footer .footer-top{display:grid;width:var(--about-content);grid-template-columns:220px minmax(180px,1fr) auto;align-items:center;min-height:100px;padding:18px 0;gap:26px}
+body:has(.about-page) footer .footer-top>div{justify-content:flex-end;flex-wrap:wrap;gap:12px 18px}
+body:has(.about-page) footer .footer-bottom{display:flex}
+@media(max-width:1050px){
+ .about-creators{grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr)}
+ .about-benefits{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid #ffffff12}
+ .about-process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about-step-arrow{display:none}
+ .about-policy-panel{grid-template-columns:240px minmax(0,1fr)}
+ .about-policy-menu button{font-size:11px}
+}
+@media(max-width:760px){
+ .about-hero,.about-hero-inner{min-height:600px}
+ .about-hero{background-position:60% center}
+ .about-hero:before{background:linear-gradient(0deg,#080a0df2 0%,#080a0dcc 44%,#080a0d44 100%)}
+ .about-hero-inner{align-items:flex-end}
+ .about-hero-copy{width:100%;padding:0 0 34px}
+ .about-hero-copy h1{font-size:clamp(38px,9vw,54px)}
+ .about-hero-copy p{font-size:14px}
+ .about-hero-copy .about-lead{font-size:17px}
+ .about-screen-brand{display:none}
+ .about-features{padding:22px 16px 26px}
+ .about-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .about-feature{align-items:flex-start;flex-direction:column;min-height:160px;padding:15px}
+ .about-feature h2{font-size:14px}
+ .about-feature p{font-size:12px}
+ .about-creators{grid-template-columns:1fr}
+ .about-production-image{min-height:230px}
+ .about-creator-copy{padding:26px 22px}
+ .about-benefits{grid-template-columns:1fr;padding:19px 22px}
+ .about-process{padding:36px 0 25px}
+ .about-process-grid{grid-template-columns:1fr;gap:10px}
+ .about-step{min-height:145px}
+ .about-policy-heading{align-items:flex-start;flex-direction:column}
+ .about-policy-tabs{justify-content:flex-start}
+ .about-policy-panel{grid-template-columns:1fr}
+ .about-policy-menu{grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid #293033}
+ .about-policy-menu button{min-width:0;font-size:10px}
+ .about-policy-content{padding:22px 20px}
+ .about-faq{grid-template-columns:1fr;gap:18px;padding:28px 0 38px}
+ .about-faq-intro{padding:0 0 16px;border-right:0;border-bottom:1px solid #2a3033}
+ body:has(.about-page) footer .footer-top{grid-template-columns:1fr;gap:12px;padding:20px 0}
+ body:has(.about-page) footer .footer-top>div{justify-content:flex-start}
+}
+@media(max-width:420px){
+ .about-feature-grid{grid-template-columns:1fr}
+ .about-feature{min-height:100px;flex-direction:row;align-items:center}
+ .about-actions{align-items:stretch;flex-direction:column}
+ .about-primary,.about-secondary{width:100%}
+ .about-policy-tabs button{padding:0 10px;font-size:10px}
+ .about-policy-menu{grid-template-columns:1fr}
+}

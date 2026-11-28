@@ -1,0 +1,64 @@
+/* Shared shell: keep navigation and content scale consistent across routes. */
+:root{--site-content-width:1520px;--site-gutter:clamp(20px,3.3vw,64px)}
+html{scrollbar-gutter:stable}
+.site-header,.home-site-header{height:76px!important;min-height:76px;background:#0b0b0d!important;border-bottom:1px solid #ffffff22!important}
+.site-header .nav-wrap,.home-site-header .nav-wrap{width:min(var(--site-content-width),calc(100% - var(--site-gutter)*2))!important;height:100%;gap:clamp(10px,1.1vw,18px)!important}
+.site-header .logo,.home-site-header .logo{width:220px!important;height:64px;flex:0 0 220px!important;overflow:hidden}
+.site-header .brand-logo-mark,.home-site-header .brand-logo-mark{width:96px;height:52px;background-size:118px 118px;background-position:center -23px}
+.site-header .brand-logo-wordmark,.home-site-header .brand-logo-wordmark{width:110px;height:28px;background-size:140px 140px;background-position:center -87px}
+.site-header .logo .brand-logo-mark,.site-header .logo .brand-logo-wordmark,.home-site-header .logo .brand-logo-mark,.home-site-header .logo .brand-logo-wordmark,.footer-top .logo .brand-logo-mark,.footer-top .logo .brand-logo-wordmark,.admin-sidebar>.logo .brand-logo-mark,.admin-sidebar>.logo .brand-logo-wordmark{background-color:transparent}
+.footer-top .logo{width:208px;height:58px;overflow:visible;gap:8px}
+.footer-top .brand-logo-mark{width:88px;height:48px;background-size:108px 108px;background-position:center -21px}
+.footer-top .brand-logo-wordmark{width:104px;height:25px;background-size:132px 132px;background-position:center -82px}
+.admin-sidebar>.logo{overflow:visible}
+.admin-sidebar>.logo .brand-logo-mark{width:90px;height:52px;background-size:110px 110px;background-position:center -21px}
+.admin-sidebar>.logo .brand-logo-wordmark{width:106px;height:27px;background-size:134px 134px;background-position:center -83px}
+.site-header nav,.home-site-header nav{min-width:0;flex:1 1 auto;justify-content:center;gap:clamp(10px,1.25vw,20px)!important}
+.site-header nav a,.home-site-header nav a{font-size:clamp(10px,.78vw,13px)!important}
+.site-header .nav-actions,.home-site-header .nav-actions{flex:0 1 auto;gap:clamp(8px,.9vw,14px)!important}
+.site-header .nav-search-form,.home-site-header .nav-search-form{width:clamp(180px,17vw,260px)!important;flex:0 1 260px}
+.home-site-header .nav-search-form{display:flex!important}
+.site-header .location,.home-site-header .location{display:flex;white-space:nowrap}
+.site-header .nav-actions>.button.small,.home-site-header .nav-actions>.button.small{min-height:40px;padding:8px 13px;font-size:11px}
+.container,.home-landing-sections,.movies-content,.role-flow-hero-inner,.role-flow-content{width:min(var(--site-content-width),calc(100% - var(--site-gutter)*2))!important}
+.av-overview,.av-chapter{width:min(var(--site-content-width),calc(100% - var(--site-gutter)*2))!important}
+footer{padding-left:max(var(--site-gutter),calc((100% - var(--site-content-width))/2));padding-right:max(var(--site-gutter),calc((100% - var(--site-content-width))/2))}
+@media(max-width:1150px){
+ .site-header,.home-site-header{height:68px!important;min-height:68px}
+ .site-header .nav-wrap,.home-site-header .nav-wrap{width:calc(100% - 32px)!important;gap:10px!important}
+ .site-header .logo,.home-site-header .logo{width:170px!important;flex:0 0 170px!important;gap:6px}
+ .site-header .brand-logo-mark,.home-site-header .brand-logo-mark{width:74px;height:44px;background-size:90px 90px;background-position:center -18px}
+ .site-header .brand-logo-wordmark,.home-site-header .brand-logo-wordmark{width:85px;height:22px;background-size:108px 108px;background-position:center -67px}
+ .admin-sidebar>.logo .brand-logo-mark{width:78px;height:46px;background-size:95px 95px;background-position:center -18px}
+ .admin-sidebar>.logo .brand-logo-wordmark{width:90px;height:23px;background-size:114px 114px;background-position:center -71px}
+ .site-header nav,.home-site-header nav{display:none;position:absolute;z-index:40;top:100%;left:0;right:0;height:auto;max-height:calc(100dvh - 78px);overflow:auto;padding:8px 16px 14px;border:1px solid #302733;border-top:0;border-radius:0 0 12px 12px;background:rgba(14,15,19,.98);box-shadow:0 16px 36px #0009;backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;gap:0!important}
+ .site-header nav.open,.home-site-header nav.open{display:flex}
+ .site-header nav a,.home-site-header nav a{height:auto;min-height:42px;padding:11px 4px;font-size:13px!important}
+ .site-header .nav-actions,.home-site-header .nav-actions{margin-left:auto}
+ .site-header .nav-search-form,.home-site-header .nav-search-form{width:40px!important;min-width:40px;flex:0 0 40px;justify-content:center;padding:0}
+ .site-header .nav-search-form input,.site-header .nav-search-form button,.home-site-header .nav-search-form input,.home-site-header .nav-search-form button{display:none}
+ .site-header .nav-search-form:focus-within,.home-site-header .nav-search-form:focus-within{position:absolute;z-index:50;right:48px;width:min(300px,calc(100vw - 190px))!important;justify-content:flex-start;padding:0 9px;background:#111820}
+ .site-header .nav-search-form:focus-within input,.home-site-header .nav-search-form:focus-within input{display:block}
+ .site-header .nav-search-form:focus-within button,.home-site-header .nav-search-form:focus-within button{display:grid}
+ .site-header .location,.home-site-header .location{display:none}
+ .site-header .mobile-menu,.home-site-header .mobile-menu{display:inline-flex;flex:none;width:38px;height:38px;align-items:center;justify-content:center}
+ .role-flow-hero-inner,.role-flow-content{width:calc(100% - 48px)!important}
+}
+@media(max-width:760px){
+ .site-header,.home-site-header{height:68px!important;min-height:68px}
+ .site-header .nav-wrap,.home-site-header .nav-wrap{width:calc(100% - 24px)!important;gap:6px!important}
+ .site-header .logo,.home-site-header .logo{width:140px!important;flex:0 0 140px!important;gap:4px}
+ .site-header .brand-logo-mark,.home-site-header .brand-logo-mark{width:60px;height:40px;background-size:74px 74px;background-position:center -14px}
+ .site-header .brand-logo-wordmark,.home-site-header .brand-logo-wordmark{width:74px;height:19px;background-size:94px 94px;background-position:center -58px}
+ .footer-top .brand-logo-mark{width:82px;height:45px;background-size:100px 100px;background-position:center -19px}
+ .footer-top .brand-logo-wordmark{width:98px;height:23px;background-size:124px 124px;background-position:center -77px}
+ .site-header .nav-actions,.home-site-header .nav-actions{gap:6px!important}
+ .site-header .nav-actions>.button.small,.home-site-header .nav-actions>.button.small{min-height:36px;padding:7px 10px;font-size:10px}
+ .container,.home-landing-sections,.movies-content,.role-flow-hero-inner,.role-flow-content,.av-overview,.av-chapter{width:calc(100% - 32px)!important}
+ footer{padding-left:16px;padding-right:16px}
+}
+@media(max-width:520px){
+ .site-header .logo,.home-site-header .logo{width:128px!important;flex:0 0 128px!important}
+ .site-header .brand-logo-mark,.home-site-header .brand-logo-mark{width:56px;height:38px;background-size:69px 69px;background-position:center -13px}
+ .site-header .brand-logo-wordmark,.home-site-header .brand-logo-wordmark{width:66px;height:18px;background-size:84px 84px;background-position:center -52px}
+}

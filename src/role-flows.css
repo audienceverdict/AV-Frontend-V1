@@ -1,0 +1,89 @@
+﻿.role-flow-page{min-height:100vh;background:#090a0c;color:#f7f5f4;background-image:radial-gradient(ellipse at 0 30%,rgba(76,12,16,.24),transparent 36%)}
+.role-flow-hero{min-height:410px;display:flex;align-items:center;background-size:cover;background-position:center 48%;border-bottom:2px solid #8d171d}
+.role-flow-hero-inner{width:min(1500px,calc(100% - 80px));margin:0 auto;padding:46px 0 42px}
+.role-flow-breadcrumb{display:flex;align-items:center;gap:11px;margin-bottom:18px;color:#dedadd;font-size:14px}
+.role-flow-breadcrumb a:hover{color:#ff515a}
+.role-flow-hero h1{font-size:clamp(45px,5vw,74px);line-height:1.05;letter-spacing:-2.2px}
+.role-flow-hero h1 em{color:#ef1d2a;font-style:normal}
+.role-flow-hero p{max-width:740px;margin-top:14px;color:#ece8e8;font-size:clamp(17px,1.6vw,24px);line-height:1.45}
+.role-flow-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.role-flow-primary,.role-flow-secondary{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 24px;border:1px solid #eee;border-radius:999px;font-weight:750}
+.role-flow-primary{border-color:#fa2633;background:linear-gradient(100deg,#ff4c3e,#df001b);color:white}
+.role-flow-secondary{background:#08090bbb;color:white}
+.role-flow-content{width:min(1500px,calc(100% - 80px));margin:0 auto;padding:32px 0 70px}
+.role-section-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
+.role-section-heading h2,.role-benefits h2{padding-left:14px;border-left:5px solid #ed1c2a;font-size:clamp(24px,2.2vw,36px);line-height:1.2}
+.role-section-heading p{color:#bbb8bd;font-size:clamp(13px,1.2vw,17px)}
+.role-flow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.role-flow-step{position:relative;min-width:0;overflow:visible;border:1px solid #48474c;border-radius:18px;background:linear-gradient(145deg,#19191d,#0f1013);box-shadow:0 9px 24px #0007}
+.role-flow-step:first-child{border-color:#ed1c2a}
+.role-step-image{height:170px;display:grid;place-items:center;position:relative;background-size:cover;background-position:center;border-radius:17px 17px 0 0;color:#ff424c}
+.role-step-image>svg{width:54px;height:54px;filter:drop-shadow(0 3px 8px #000)}
+.role-step-image>span{position:absolute;left:17px;bottom:-21px;z-index:1;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#ff4a38,#d5001c);font-size:23px;font-weight:850;box-shadow:0 3px 14px #f21a2b66}
+.role-step-copy{min-height:150px;padding:31px 16px 18px}
+.role-step-copy h3{font-size:clamp(16px,1.35vw,21px);line-height:1.25}
+.role-step-copy p{margin-top:9px;color:#c9c6ca;font-size:14px;line-height:1.5}
+.role-step-arrow{position:absolute;top:40%;right:-26px;z-index:2;padding:5px;border:1px solid #999;border-radius:50%;background:#090a0c;color:#fff}
+.role-benefits{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;margin-top:38px}
+.role-benefits>div,.role-benefits>aside{min-width:0}
+.role-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.role-benefit-grid article{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid #343439;border-radius:14px;background:#121316;text-align:center}
+.role-benefit-grid article>span{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e92731,#850d1b);color:white}
+.role-benefit-grid strong{font-size:13px;line-height:1.25}
+.role-benefits>aside{padding:25px 28px;border:1px solid #572025;border-radius:18px;background:linear-gradient(130deg,#291012,#101114 70%)}
+.role-benefits ul{display:grid;gap:15px;margin:23px 0 0;padding:0;list-style:none}
+.role-benefits li{display:flex;align-items:center;gap:12px;color:#eae6e8;font-size:15px}
+.role-benefits li svg{color:#ff3442}
+.role-flow-cta{display:flex;align-items:center;gap:22px;margin-top:36px;padding:24px 30px;border:1px solid #c3212b;border-radius:28px;background:linear-gradient(100deg,#5c1018,#180c0f 60%,#411017);box-shadow:0 0 30px #d91b2b25}
+.role-flow-cta>svg{color:#ff4b43}
+.role-flow-cta>div{flex:1}
+.role-flow-cta h2{font-size:clamp(20px,2vw,30px)}
+.role-flow-cta p{margin-top:5px;color:#d2ccce}
+.role-flow-cta>a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 21px;border-radius:999px;background:#fff;color:#c90019;font-weight:800;white-space:nowrap}
+.audience-role-links{width:min(1500px,calc(100% - 80px));margin:28px auto 40px}
+.audience-role-links>h2{font-size:clamp(24px,2.4vw,36px)}
+.audience-role-links>p{margin-top:8px;color:#bdb9bd}
+.audience-role-links>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.audience-role-links>div>a{display:grid;grid-template-columns:36px 1fr 20px;align-items:center;gap:8px 12px;padding:18px;border:1px solid #414146;border-radius:14px;background:#151619}
+.audience-role-links>div>a>svg:first-child{grid-row:span 2;color:#ff414a}
+.audience-role-links>div>a>strong{font-size:17px}
+.audience-role-links>div>a>span{color:#bdb9bd;font-size:13px}
+.audience-role-links>div>a>svg:last-child{grid-column:3;grid-row:1 / span 2}
+.audience-role-links>div>a:hover{border-color:#e82b36;background:#211316}
+.nav-role-menu{position:relative;height:100%;display:flex;align-items:center}
+.nav-role-menu>.nav-role-submenu{position:absolute;top:calc(100% - 4px);left:0;z-index:40;display:none;min-width:190px;padding:7px;border:1px solid #414146;border-radius:12px;background:#141518;box-shadow:0 14px 36px #000b}
+.nav-role-menu:hover>.nav-role-submenu,.nav-role-menu:focus-within>.nav-role-submenu{display:grid}
+.nav-role-submenu a{min-height:40px;display:flex;align-items:center;padding:0 11px;border-radius:7px;color:#eee;font-size:13px;white-space:nowrap}
+.nav-role-submenu a:hover{background:#2a1115;color:#ff676d}
+@media(max-width:1050px){.role-flow-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.role-flow-step:nth-child(3) .role-step-arrow{display:none}.role-step-image{height:145px}}
+@media(max-width:700px){.role-flow-hero{min-height:390px;background-position:62% center}.role-flow-hero-inner,.role-flow-content{width:calc(100% - 34px)}.role-flow-hero-inner{padding:34px 0}.role-flow-hero h1{font-size:clamp(40px,11vw,58px)}.role-flow-hero p{font-size:16px}.role-flow-actions{gap:10px}.role-flow-primary,.role-flow-secondary{min-height:47px;padding:0 15px;font-size:13px}.role-section-heading{display:block}.role-section-heading p{margin-top:9px}.role-flow-steps{grid-template-columns:1fr;gap:14px}.role-flow-step{display:grid;grid-template-columns:38% 1fr;min-height:138px;overflow:hidden}.role-step-image{height:100%;min-height:138px;border-radius:16px 0 0 16px}.role-step-image>svg{width:40px;height:40px}.role-step-image>span{left:8px;bottom:8px;width:34px;height:34px;font-size:17px}.role-step-copy{min-height:0;padding:19px 14px}.role-step-copy h3{font-size:17px}.role-step-copy p{font-size:13px}.role-step-arrow{display:none}.role-benefits{grid-template-columns:1fr;gap:20px;margin-top:28px}.role-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.role-benefits>aside{padding:20px}.role-flow-cta{align-items:flex-start;flex-wrap:wrap;padding:21px}.role-flow-cta>div{flex-basis:calc(100% - 70px)}.role-flow-cta>a{width:100%}.audience-role-links{width:calc(100% - 34px)}.audience-role-links>div{grid-template-columns:1fr}.nav-role-menu{height:auto;display:block}.nav-role-menu>.nav-role-submenu{position:static;display:grid;min-width:0;padding:0 0 6px 13px;border:0;border-radius:0;background:transparent;box-shadow:none}.nav-role-submenu a{min-height:34px;font-size:12px}}
+.movie-registration-page{min-height:calc(100vh - 85px);padding:42px 20px 80px;background:radial-gradient(ellipse at 0 12%,#371116 0,transparent 38%),#0b0c0f;color:#f6f3f3}
+.movie-registration-wrap{width:min(900px,100%);margin:0 auto}
+.registration-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:#ddd;font-weight:650}
+.registration-back:hover{color:#ff5b60}
+.movie-registration-wrap>header{margin-bottom:26px}
+.movie-registration-wrap>header .eyebrow{color:#ff535d}
+.movie-registration-wrap>header h1{font-size:clamp(36px,5vw,56px);line-height:1.08}
+.movie-registration-wrap>header h1 em{color:#f21b2b;font-style:normal}
+.movie-registration-wrap>header p{margin-top:11px;color:#c8c4c8;font-size:16px}
+.movie-registration-wrap form{display:grid;gap:16px}
+.registration-card{padding:24px;border:1px solid #3d3d43;border-radius:16px;background:linear-gradient(145deg,#17181c,#101114)}
+.registration-card-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.registration-card-heading>span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#5b1118;color:#ff535d}
+.registration-card-heading h2{font-size:21px}
+.registration-card-heading p{margin-top:3px;color:#aaa7ae;font-size:13px}
+.registration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.registration-fields label{display:grid;gap:7px;color:#e9e5e7;font-size:13px;font-weight:650}
+.registration-fields label b{display:inline;color:#ff555e}
+.registration-fields input,.registration-fields textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid #45444a;border-radius:9px;background:#0d0e11;color:white;font-size:14px}
+.registration-fields input::placeholder,.registration-fields textarea::placeholder{color:#77757e}
+.registration-fields textarea{resize:vertical}
+.registration-fields .registration-wide{grid-column:1/-1}
+.registration-consent{display:flex;align-items:flex-start;gap:11px;padding:15px 17px;border:1px solid #34353a;border-radius:11px;background:#121418;color:#c8c5ca;font-size:13px;line-height:1.5}
+.registration-consent svg{color:#ff525d}
+.registration-consent strong{color:#fff}
+.registration-recipient-warning{padding:12px;border:1px solid #8b671f;border-radius:9px;background:#2b2111;color:#f2d99e;font-size:13px}
+.registration-submit{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #f12634;border-radius:10px;background:linear-gradient(100deg,#f53937,#c9001b);color:#fff;font-size:16px;font-weight:800}
+.registration-submit:disabled{opacity:.5;cursor:not-allowed}
+.registration-email-note{text-align:center;color:#aaa7ae;font-size:12px}
+@media(max-width:600px){.movie-registration-page{padding:26px 14px 55px}.registration-card{padding:18px 15px}.registration-fields{grid-template-columns:1fr;gap:13px}.registration-fields .registration-wide{grid-column:auto}.movie-registration-wrap>header p{font-size:14px}}

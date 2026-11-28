@@ -4,12 +4,6 @@
   color: #f6f6f7;
   background: radial-gradient(ellipse at 50% 55%, #0a1118 0%, #070c11 68%, #06090e 100%);
 }
-.site-header:has(+ main .movies-page) { height: 60px; }
-.site-header:has(+ main .movies-page) .nav-wrap { width: min(1320px,calc(100% - 64px)); }
-.site-header:has(+ main .movies-page) nav a.active::after { bottom: 0; height: 2px; }
-.site-header:has(+ main .movies-page) .monogram { font-size: 34px; }
-.site-header:has(+ main .movies-page) .logo>span:last-child { font-size: 9px; }
-.site-header:has(+ main .movies-page) .button.small { padding: 8px 15px; }
 .movies-hero {
   position: relative;
   height: 330px;
@@ -34,7 +28,7 @@
 }
 .movies-filters {
   display: grid;
-  grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(120px, .95fr)) auto;
+  grid-template-columns: minmax(180px, 2fr) repeat(6, minmax(100px, .95fr)) auto;
   gap: 10px;
   margin: 0;
   padding: 12px;

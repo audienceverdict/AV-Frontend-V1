@@ -5,6 +5,7 @@ import {MemoryRouter,Route,Routes} from 'react-router-dom';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {AppProvider} from '../context/AppContext';
 import {authService} from '../services/auth';
+import {database} from '../services/api';
 import {BookMyShow} from './BookMyShow';
 
 const showId='930f7072-c02f-4823-994b-5dd97270c895';
@@ -19,11 +20,13 @@ beforeEach(()=>{
  localStorage.clear();sessionStorage.clear();authService.logout();
  sessionStorage.setItem('av_location_enabled','true');
  localStorage.setItem('av_access_token','test-token');
+ database.write({movies:[{id:movieId,title:'Test Film',posterUrl:'',genre:['Drama'],language:'TELUGU',duration:110,releaseDate:'2026-01-01',certification:'U',director:'',cast:[],production:'',synopsis:'',externalTrailerUrl:'',status:'ACTIVE'} as any],theatres:[{id:theatreId,name:'Test Cinemas',address:'Main Road',city:'Hyderabad',state:'Telangana',status:'ACTIVE'} as any],screens:[],shows:[{id:showId,movieId,theatreId,screenId,date:'2099-10-13',startTime:'18:00:00',endTime:'21:00:00',ticketType:'FREE',ticketPrice:0,maxTicketsPerMobile:4,holdMinutes:1,layoutVersion:2,seatPrices:{REGULAR:250},requireAdminConfirmation:false,status:'OPEN'} as any],bookings:[],reviews:[],users:[],settings:{requireAdminConfirmation:false}});
  Object.defineProperty(navigator,'geolocation',{configurable:true,value:{getCurrentPosition:(success:PositionCallback)=>success({coords:{latitude:0,longitude:0} as GeolocationCoordinates,timestamp:Date.now(),toJSON:()=>({})})}});
  Element.prototype.scrollIntoView=vi.fn();
+ vi.spyOn(window,'confirm').mockReturnValue(true);
  container=document.createElement('div');document.body.appendChild(container);root=createRoot(container);
 });
-afterEach(async()=>{await act(async()=>root.unmount());container.remove();authService.logout();vi.unstubAllGlobals();});
+afterEach(async()=>{await act(async()=>root.unmount());container.remove();authService.logout();vi.unstubAllGlobals();vi.restoreAllMocks();});
 
 async function click(node:Element){await act(async()=>{node.dispatchEvent(new MouseEvent('click',{bubbles:true}));});}
 async function flush(){await act(async()=>{await new Promise(resolve=>setTimeout(resolve,25));});}
@@ -31,7 +34,7 @@ async function flush(){await act(async()=>{await new Promise(resolve=>setTimeout
 it('shows A10 while sending its backend ID in hold and booking requests',async()=>{
  const requests:{url:string;method:string;body:any}[]=[];
  const user={id:'user-a',name:'Giri',email:'giri@example.com',mobile:'9876543210',role:'USER',enabled:true,createdAt:'2026-01-01T00:00:00Z'};
- const movie={id:movieId,title:'Test Film',posterUrl:'',genres:['Drama'],language:'TELUGU',duration:110,releaseDate:'2026-01-01',certification:'U',director:'',cast:[],production:'',synopsis:'',externalTrailerUrl:'',status:'ACTIVE'};
+ const movie={id:movieId,title:'Test Film',posterUrl:'',genre:['Drama'],language:'TELUGU',duration:110,releaseDate:'2026-01-01',certification:'U',director:'',cast:[],production:'',synopsis:'',externalTrailerUrl:'',status:'ACTIVE'};
  const theatre={id:theatreId,name:'Test Cinemas',address:'Main Road',city:'Hyderabad',state:'Telangana',status:'ACTIVE'};
  const show={id:showId,movieId,theatreId,screenId,date:'2099-10-13',startTime:'18:00:00',endTime:'21:00:00',ticketType:'FREE',ticketPrice:0,maxTicketsPerMobile:4,holdMinutes:1,layoutVersion:2,seatPrices:{REGULAR:250},requireAdminConfirmation:false,status:'OPEN'};
  const availability={availableSeatCount:1,layout:{seats:[
@@ -60,7 +63,7 @@ it('shows A10 while sending its backend ID in hold and booking requests',async()
  await act(async()=>root.render(<AppProvider><MemoryRouter initialEntries={[`/movie/${movieId}/book`]}><Routes><Route path="/movie/:movieId/book" element={<BookMyShow/>}/><Route path="/booking/:bookingId" element={<p>Booking complete</p>}/></Routes></MemoryRouter></AppProvider>));
  await flush();
 
- const showButton=Array.from(container.querySelectorAll<HTMLButtonElement>('.booking-times button')).find(button=>button.textContent?.includes('18:00'))!;
+ const showButton=Array.from(container.querySelectorAll<HTMLButtonElement>('.booking-show-book')).find(button=>button.textContent?.includes('Book Now')&&!button.disabled)!;
  expect(showButton).toBeTruthy();await click(showButton);await flush();
  const a10=container.querySelector<HTMLButtonElement>('button[aria-label^="A10,"]')!;
  const a11=container.querySelector<HTMLButtonElement>('button[aria-label^="A11,"]')!;
@@ -73,18 +76,25 @@ it('shows A10 while sending its backend ID in hold and booking requests',async()
  const hold=requests.find(request=>request.method==='POST'&&request.url.endsWith('/bookings/seat-holds'))!;
  expect(hold.body).toEqual({showId,seatIds:[seatId]});
 
- const terms=Array.from(container.querySelectorAll<HTMLButtonElement>('.terms-pagination button'));
- for(const [index,button] of terms.entries()){
-  await click(button);
-  await act(async()=>{await new Promise(resolve=>setTimeout(resolve,1500));});
-  await flush();
-  const term=container.querySelectorAll<HTMLElement>('.booking-term-card')[index];
-  const checkbox=term.querySelector<HTMLInputElement>('.booking-term-accept input')!;
-  expect(checkbox.disabled).toBe(false);
-  await click(checkbox);
- }
+ const acceptTerms=container.querySelector<HTMLInputElement>('.booking-terms-single-accept input')!;
+ expect(acceptTerms).toBeTruthy();
+ await click(acceptTerms);
  await click(container.querySelector('.terms-confirm-action .booking-proceed')!);await flush();
  const booking=requests.find(request=>request.method==='POST'&&request.url.endsWith('/bookings'))!;
  expect(booking.body).toMatchObject({showId,seatIds:[seatId],termsAccepted:true});
  expect(container.textContent).toContain('Booking complete');
+},15000);
+
+it('returns from terms to seat selection while retaining the chosen seats',async()=>{
+ const user={id:'user-a',name:'Giri',email:'giri@example.com',mobile:'9876543210',role:'USER',enabled:true,createdAt:'2026-01-01T00:00:00Z'};
+ const movie={id:movieId,title:'Test Film',posterUrl:'',genres:['Drama'],language:'TELUGU',duration:110,releaseDate:'2026-01-01',certification:'U',director:'',cast:[],production:'',synopsis:'',externalTrailerUrl:'',status:'ACTIVE'};
+ const theatre={id:theatreId,name:'Test Cinemas',address:'Main Road',city:'Hyderabad',state:'Telangana',status:'ACTIVE'};
+ const show={id:showId,movieId,theatreId,screenId,date:'2099-10-13',startTime:'18:00:00',endTime:'21:00:00',ticketType:'FREE',ticketPrice:0,maxTicketsPerMobile:4,holdMinutes:1,layoutVersion:2,seatPrices:{REGULAR:250},requireAdminConfirmation:false,status:'OPEN'};
+ const availability={availableSeatCount:1,layout:{seats:[{id:seatId,label:'A10',rowNumber:1,columnNumber:10,category:'REGULAR',color:'#8B7A91',disabled:false,state:'AVAILABLE',clickable:true,holdExpiresAt:null}],version:{id:'version-a',name:'Layout V2'}},screen:{id:screenId,name:'Screen 1',rows:6,seatsPerRow:11},show,bookedSeatIds:[],reservedSeatIds:[],heldSeatIds:[]};
+ const fetchMock=vi.fn(async(input:string|URL|Request,init:RequestInit={})=>{const url=String(input);if(url.endsWith('/movies?size=200'))return new Response(JSON.stringify({content:[movie]}),{status:200});if(url.endsWith('/theatres?size=200'))return new Response(JSON.stringify({content:[theatre]}),{status:200});if(url.endsWith('/shows'))return new Response(JSON.stringify([show]),{status:200});if(url.endsWith('/reviews'))return new Response('[]',{status:200});if(url.endsWith('/auth/me'))return new Response(JSON.stringify(user),{status:200});if(url.endsWith(`/theatres/${theatreId}/screens`))return new Response(JSON.stringify({content:[]}),{status:200});if(url.endsWith(`/waiting-list/shows/${showId}/my-offer`))return new Response('null',{status:200});if(url.endsWith(`/shows/${showId}/availability`))return new Response(JSON.stringify(availability),{status:200});if(url.includes('/bookings/seat-holds?'))return new Response('[]',{status:200});if(url.endsWith('/bookings/seat-holds/release'))return new Response('{}',{status:200});if(url.endsWith('/bookings/seat-holds'))return new Response(JSON.stringify([{expiresAt:new Date(Date.now()+60_000).toISOString()}]),{status:200});if(url.endsWith('/waiting-list'))return new Response('[]',{status:200});throw new Error(`Unexpected request ${init.method||'GET'} ${url}`);});
+ vi.stubGlobal('fetch',fetchMock);
+  await act(async()=>root.render(<AppProvider><MemoryRouter initialEntries={[`/movie/${movieId}/book`]}><Routes><Route path="/movie/:movieId/book" element={<BookMyShow/>}/></Routes></MemoryRouter></AppProvider>));await flush();
+ await click(Array.from(container.querySelectorAll<HTMLButtonElement>('.booking-show-book')).find(button=>button.textContent?.includes('Book Now')&&!button.disabled)!);await flush();await click(container.querySelector<HTMLButtonElement>(`button[aria-label^="A10,"]`)!);await flush();await click(container.querySelector('.booking-summary .booking-proceed')!);await flush();
+ const back=container.querySelector<HTMLButtonElement>('.booking-hero-terms .booking-back')!;expect(back.disabled).toBe(false);await click(back);await flush();
+ expect(container.querySelector('.booking-seat-step')).toBeTruthy();expect(container.querySelector('.booking-terms-single-accept')).toBeNull();
 },15000);

@@ -1,6 +1,11 @@
 /** Local AV artwork supplied with the prototype. Vite bundles these assets with the app. */
-const localImage = (file: string) =>
-  new URL(`../../images/${file}`, import.meta.url).href;
+const localImages = import.meta.glob<string>('../../images/*.jpeg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
+
+const localImage = (file: string) => localImages[`../../images/${file}`];
 
 export const brandImages = [
   'WhatsApp Image 2026-09-28 at 1.38.05 PM.jpeg',
