@@ -1,22 +1,16 @@
-# Dependencies
+# Dependencies and build output
 node_modules/
-.env.local
-
-
-
-# Build output
 dist/
+target/
 
 # Logs
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# Editor files
+# Editor and operating system files
 .vscode/
 .idea/
-
-# OS files
 .DS_Store
 Thumbs.db
 
