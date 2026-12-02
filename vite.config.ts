@@ -6,9 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const heroHlsAssetMiddleware = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, next: (error?: Error) => void) => {
   const pathname = new URL(req.url || '/', 'http://vite.local').pathname;
-  const assetName = pathname.endsWith('/media/audience-verdict-hero/hero.m3u8')
-    ? 'hero.m3u8'
-    : pathname.match(/\/media\/audience-verdict-hero\/(segment-\d{3}\.ts)$/)?.[1];
+  const assetName = pathname.match(/\/media\/audience-verdict-hero\/(hero\.m3u8|adaptive_[0-2]\.m3u8|adaptive_[0-2]_\d{3}\.ts)$/)?.[1];
   if (!assetName) return next();
 
   const assetPath = fileURLToPath(new URL(`./public/media/audience-verdict-hero/${assetName}`, import.meta.url));

@@ -29,6 +29,13 @@ input,select,textarea{min-width:0;max-width:100%}
 .home-booking-release-countdown span svg{color:#ff7165}
 .home-booking-release-countdown strong{color:#ff8175;font-size:clamp(15px,2vw,20px);font-variant-numeric:tabular-nums;white-space:nowrap}
 .home-booking-release>a{display:flex;align-items:center;justify-content:space-between;color:#ff8175;font-size:12px;font-weight:700}
+.home-title-card{aspect-ratio:2/3}
+.home-title-card img,.home-title-card .media-image-fallback{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.home-movie-row-single{grid-template-columns:minmax(0,min(100%,250px));justify-content:center}
+.movie-grid-single{grid-template-columns:minmax(0,min(100%,280px));justify-content:center}
+.home-flow-link.audience{position:relative!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;height:76px!important;min-height:76px!important;padding:8px 18px!important;gap:12px!important;transform:none}
+.home-flow-link.audience>.home-flow-icon{position:static!important;inset:auto!important;align-self:center!important;order:0!important;flex:0 0 48px!important;width:48px!important;height:48px!important;margin:0!important;transform:none!important;translate:none!important}
+.home-flow-link.audience>span:last-child{position:static!important;display:grid!important;align-self:center!important;order:1!important;gap:4px!important;transform:none!important}
 .table-wrap{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
 pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 
@@ -38,6 +45,9 @@ pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 }
 
 @media(max-width:760px){
+  .home-flow-link.audience{height:62px!important;min-height:62px!important;padding:6px 10px!important;gap:8px!important}
+  .home-flow-link.audience>.home-flow-icon{flex-basis:42px!important;width:42px!important;height:42px!important}
+  .home-title-card{aspect-ratio:2/3}
   :root{--site-gutter:16px}
   .container,.home-landing-sections,.movies-content,.role-flow-content,.role-flow-hero-inner,.av-overview,.av-chapter{width:calc(100% - 32px)!important;max-width:100%!important}
   .home-booking-releases{width:calc(100% - 32px);padding:18px}
@@ -93,6 +103,7 @@ pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 /* Use the supplied horizontal brand lockup as one uncropped image. */
 .site-header .nav-wrap>.logo{width:220px;height:66px;flex:0 0 220px;overflow:hidden;transform:none}
 .header-brand-logo{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}

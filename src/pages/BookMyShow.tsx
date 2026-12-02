@@ -4,6 +4,7 @@ import {ArrowLeft, ArrowRight, CalendarDays, Check, Clock3, Film, MapPin, Monito
 import {useApp} from '../context/AppContext';
 import {backendRequest, createBooking, createSeatHold, createWaitlistOfferHold, getAvailableSeatCount, getMyShowWaitlistOffer, getShowAvailability, getWaitingList, joinWaitingList, releaseSeatHold, releaseWaitlistOfferHold} from '../services/api';
 import {normalizeSeatLayout} from '../utils/seatLayout';
+import {isShowBookingOpen,isShowBookingScheduled} from '../types';
 import {Empty, Notice, Poster, date, money} from '../components/Common';
 import '../booking-page.css';
 import termsHeroImage from '../../images/booking-terms-hero.png?url';
@@ -62,7 +63,7 @@ export function BookMyShow() {
   const selectedShowEnd=show?new Date(`${show.date}T${show.endTime}`).getTime():0;
   const selectedBookingOpens=show?.bookingOpens?new Date(show.bookingOpens).getTime():0;
   const selectedBookingCloses=show?.bookingCloses?new Date(show.bookingCloses).getTime():0;
-  const selectedShowCanBook=Boolean(show&&show.status==='OPEN'&&selectedShowStart>availabilityNow&&(!selectedBookingOpens||selectedBookingOpens<=availabilityNow)&&(!selectedBookingCloses||selectedBookingCloses>=availabilityNow));
+  const selectedShowCanBook=Boolean(show&&isShowBookingOpen(show,availabilityNow)&&selectedShowStart>availabilityNow);
   const screen=data.screens.find(item=>item.id===show?.screenId);
   const movieRatingEntries=shows.map(item=>showRatings[item.id]).filter((item):item is {average:number;count:number}=>Boolean(item&&item.count>0));
   const movieReviewCount=movieRatingEntries.reduce((sum,item)=>sum+item.count,0);
@@ -93,7 +94,7 @@ export function BookMyShow() {
   const offerSeconds=Math.max(0,Math.ceil((new Date(waitlistOffer?.expiresAt||0).getTime()-offerNow)/1000));
   const offerClock=`${Math.floor(offerSeconds/60)}:${String(offerSeconds%60).padStart(2,'0')}`;
   const bookingCountdown=(opensAt:number)=>{const remaining=Math.max(0,Math.ceil((opensAt-availabilityNow)/1000));const days=Math.floor(remaining/86400);const hours=Math.floor(remaining%86400/3600);const minutes=Math.floor(remaining%3600/60);const seconds=remaining%60;return `${days?`${days}d `:''}${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;};
-  const scheduleState=(scheduled:typeof shows[number])=>{const startsAt=new Date(`${scheduled.date}T${scheduled.startTime}`).getTime();const endsAt=new Date(`${scheduled.date}T${scheduled.endTime}`).getTime();const opensAt=scheduled.bookingOpens?new Date(scheduled.bookingOpens).getTime():0;const closesAt=scheduled.bookingCloses?new Date(scheduled.bookingCloses).getTime():0;if(endsAt<=availabilityNow)return 'COMPLETED';if(scheduled.status!=='OPEN'||(closesAt&&closesAt<availabilityNow))return 'BOOKING CLOSED';if(startsAt<=availabilityNow)return 'SHOW IN PROGRESS';if(opensAt>availabilityNow)return `BOOKING OPENS IN ${bookingCountdown(opensAt)}`;return 'AVAILABLE';};
+  const scheduleState=(scheduled:typeof shows[number])=>{const startsAt=new Date(`${scheduled.date}T${scheduled.startTime}`).getTime();const endsAt=new Date(`${scheduled.date}T${scheduled.endTime}`).getTime();const opensAt=scheduled.bookingOpens?new Date(scheduled.bookingOpens).getTime():0;if(endsAt<=availabilityNow)return 'COMPLETED';if(scheduled.status!=='OPEN'||scheduled.bookingMode==='CLOSED')return 'BOOKING CLOSED';if(isShowBookingScheduled(scheduled,availabilityNow))return `BOOKING OPENS IN ${bookingCountdown(opensAt)}`;if(startsAt<=availabilityNow)return 'SHOW IN PROGRESS';return isShowBookingOpen(scheduled,availabilityNow)?'AVAILABLE':'BOOKING CLOSED';};
   const holdDurationMinutes=Math.max(1,Number(show?.holdMinutes)||5);
   const friendlyBookingError=(message:string)=>/WAITLIST_SEAT_CLAIMED|OFFER_SEAT_UNAVAILABLE|claimed by another waitlist member/i.test(message)?'Sorry, this seat has been booked by another waitlist member. Please choose another offered seat.':/WAITLIST_OFFER_EXPIRED|OFFER_EXPIRED/i.test(message)?'This waitlist offer has expired. Please refresh availability and choose a regular available seat.':/SEAT_HELD|SEAT_UNAVAILABLE|held by another|currently unavailable/i.test(message)?`That seat is currently selected by another audience member. Please choose another seat, or wait up to ${holdDurationMinutes} minutes. If they do not complete their booking within that time, the seat will be released.`:message;
   const bookingScreen=availabilityScreen||screen;
