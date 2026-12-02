@@ -93,3 +93,8 @@ pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Use the supplied horizontal brand lockup as one uncropped image. */
+.site-header .nav-wrap>.logo{width:220px;height:66px;flex:0 0 220px;overflow:hidden;transform:none}
+.header-brand-logo{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+@media(max-width:1250px){.site-header .nav-wrap>.logo{width:170px;flex-basis:170px;height:56px}}
+@media(max-width:760px){.site-header .nav-wrap>.logo{width:150px;flex-basis:150px;height:50px}}
